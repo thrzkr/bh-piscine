@@ -1,1 +1,1 @@
-ls -Ftu | paste -sd
+ls -Ftu | paste -sd ","
