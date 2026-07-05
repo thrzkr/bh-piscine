@@ -1,1 +1,1 @@
-echo "R" > r /n
+echo "R"
