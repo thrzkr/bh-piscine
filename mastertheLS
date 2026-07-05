@@ -1,1 +1,1 @@
-ls -tup | tr -d ' ' | tr '\n' ',' | sed 's/,$//'
+ls -Ftu | paste -sd
