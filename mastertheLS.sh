@@ -1,0 +1,1 @@
+echo "ls -mpu -B --group-directories-first" > mastertheLS
