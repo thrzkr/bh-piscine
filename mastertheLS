@@ -1,1 +1,1 @@
-echo "ls -tup | tr -d ' ' | tr '\n' ',' | sed 's/,$//'" > mastertheLS
+ls -tup | tr -d ' ' | tr '\n' ',' | sed 's/,$//'
