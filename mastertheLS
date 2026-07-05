@@ -1,1 +1,1 @@
-echo "ls -mpu -B --group-directories-first" > mastertheLS
+echo "ls -tup | tr -d ' ' | tr '\n' ',' | sed 's/,$//'" > mastertheLS
