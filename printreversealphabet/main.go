@@ -1,10 +1,12 @@
 package main
 
-import "github.com/01-edu/z01"
+import (
+	"github.com/01-edu/z01"
+)
 
 func main() {
-	for r := 'z'; r <= 'a'; r-- {
-		z01.PrintRune(r)
+	for i := 'z'; i >= 'a'; i-- {
+		z01.PrintRune(i)
 	}
 	z01.PrintRune('\n')
 }
