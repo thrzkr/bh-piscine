@@ -1,1 +1,1 @@
-curl -s "https://reboot01.com" | jq -r ".[] | select(.id == ($HERO_ID // empty)) | .connections.relatives" | echo -e "$(cat)"
+curl https://learn.reboot01.com/assets/superhero/all.json | jq --argjson id "$HERO_ID" '. [] | select(.id == $id) | .connections.relatives' | sed 's/^"\(.*\)"$/\1/'
