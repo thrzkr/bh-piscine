@@ -2,12 +2,8 @@ package piscine
 
 func main() {
 	age := 30
-	var page *int = &age
-
-	println(page)
-	println(*page)
+	var pAge *int = &age
 
 	pCount := new(int)
 	*pCount = 10
-	println(*pCount)
 }
