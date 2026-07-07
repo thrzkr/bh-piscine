@@ -1,9 +1,5 @@
 package piscine
 
-func main() {
-	age := 30
-	var pAge *int = &age
-
-	pCount := new(int)
-	*pCount = 10
+func PointOne(n *int) {
+	*n = 1
 }
