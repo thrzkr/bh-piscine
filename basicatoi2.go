@@ -1,6 +1,6 @@
 package piscine
 
-func Atoi(s string) int {
+func BasicAtoi2(s string) int {
 	if len(s) == 0 {
 		return 0
 	}
