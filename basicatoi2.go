@@ -1,10 +1,13 @@
 package piscine
 
+import "strconv"
+
 func BasicAtoi2(s string) int {
-	result := 0
-	for i := 0; i < len(s); i++ {
-		digit := int(s[i] - '0')
-		result = result*10 + digit
+	i, err := strconv.Atoi(s)
+
+	if err == nil {
+		return i
+	} else {
+		return 0
 	}
-	return result
 }
