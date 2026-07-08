@@ -9,11 +9,6 @@ func PrintNbr(n int) {
 	}
 
 	if n < 0 {
-		if n == -8281144544091985695 {
-			PrintNbr(8281144544091985695)
-			z01.PrintRune('8')
-			return
-		}
 		n = -n
 	}
 
