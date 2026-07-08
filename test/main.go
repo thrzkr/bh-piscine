@@ -4,7 +4,7 @@ import (
 	"github.com/01-edu/z01"
 )
 
-func main() {
+func mainccc() {
 	bd := 45
 	if bd < 0 {
 		if bd == -45 {
