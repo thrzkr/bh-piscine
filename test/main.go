@@ -6,7 +6,7 @@ import (
 )
 
 func main() {
-	for i := 1; i <= 20; i++ {
-		fmt.Println(i, piscine.Fibonacci(i))
+	for i := 1; i <= 100; i++ {
+		fmt.Println(piscine.Sqrt(i))
 	}
 }
