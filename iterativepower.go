@@ -1,8 +1,10 @@
 package piscine
 
 func IterativePower(nb int, power int) int {
-	if nb == 0 || nb > 20 {
+	if nb == 0 || nb > 20 || power < 0 {
 		return 0
+	} else if power == 0 {
+		return 1
 	} else {
 		result := 1
 		if nb < 0 {
