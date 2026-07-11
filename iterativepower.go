@@ -1,23 +1,16 @@
 package piscine
 
 func IterativePower(nb int, power int) int {
-	if nb == 0 || nb > 20 || power < 0 {
+	a := nb
+	if power < 0 {
 		return 0
-	} else if power == 0 {
-		return 1
-	} else if power == 1 {
-		return nb
 	} else {
-		result := 1
-		if nb < 0 {
-			nb = -nb
+		if power == 0 {
+			return 1
 		}
-		for i := 1; i < power+1; i++ {
-			result = result * nb
+		for i := power; i > 1; i-- {
+			a = nb * a
 		}
-		if power%2 != 0 && nb < 0 {
-			result = -result
-		}
-		return result
+		return a
 	}
 }
