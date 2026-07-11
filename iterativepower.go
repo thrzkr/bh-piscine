@@ -13,6 +13,9 @@ func IterativePower(nb int, power int) int {
 		for i := 1; i < power+1; i++ {
 			result = result * nb
 		}
+		if power%2 != 0 {
+			result = -result
+		}
 		return result
 	}
 }
