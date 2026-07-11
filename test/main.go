@@ -6,5 +6,5 @@ import (
 )
 
 func main() {
-	fmt.Println(piscine.IterativePower(2, 1))
+	fmt.Println(piscine.IterativePower(8, 3))
 }
