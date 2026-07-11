@@ -1,12 +1,15 @@
 package piscine
 
 func Fibonacci(index int) int {
-	switch index {
-	case 1:
+
+	if index < 0 {
+		return -1
+	}
+	if index == 0 {
 		return 0
-	case 2:
+	} else if index == 1 {
 		return 1
-	default:
+	} else {
 		return (Fibonacci(index-1) + Fibonacci(index-2))
 	}
 }
