@@ -12,5 +12,4 @@ func main() {
 	fmt.Println(piscine.Fibonacci(4))
 	fmt.Println(piscine.Fibonacci(5))
 	fmt.Println(piscine.Fibonacci(6))
-
 }
