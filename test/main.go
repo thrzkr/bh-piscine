@@ -1,13 +1,14 @@
 package main
 
 import (
-	"fmt"
 	"piscine"
+
+	"github.com/01-edu/z01"
 )
 
 func main() {
-	fmt.Println(piscine.CountChar("Hello World", 'l'))
-	fmt.Println(piscine.CountChar("5  balloons", 5))
-	fmt.Println(piscine.CountChar("   ", ' '))
-	fmt.Println(piscine.CountChar("The 7 deadly sins", '7'))
+	z01.PrintRune(piscine.FirstRune("Hello!"))
+	z01.PrintRune(piscine.FirstRune("Salut!"))
+	z01.PrintRune(piscine.FirstRune("Ola!"))
+	z01.PrintRune('\n')
 }
