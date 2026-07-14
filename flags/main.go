@@ -6,41 +6,50 @@ import (
 	"github.com/01-edu/z01"
 )
 
-func atoii(s string) int {
-	sliceS := []rune(s)
-	var n int
-	for i := 0; i < len(sliceS); i++ {
-		if sliceS[i] < '0' || sliceS[i] > '9' {
-			return -1
-		}
-		n = n*10 + int(sliceS[i]-'0')
-	}
-	return n
-}
-
 func main() {
 	args := os.Args[1:]
 	if len(args) == 0 {
-		return
-	}
-	isUpper := false
-	startIndex := 0
-	if args[0] == "--upper" {
-		isUpper = true
-		startIndex = 1
-	}
-	if startIndex == len(args) {
-		return
-	}
-	for i := startIndex; i < len(args); i++ {
-		val := atoii(args[i])
-		if val > 26 || val < 1 {
-			z01.PrintRune(' ')
-		} else if isUpper {
-			z01.PrintRune(rune(val + 64))
-		} else {
-			z01.PrintRune(rune(val + 96))
+		for _, r := range "--insert\n  -i\n        This flag inserts the string into the string passed as argument.\n--order\n  -o\n        This flag will order the string passed as argument alphabetically.\n" {
+			z01.PrintRune(r)
 		}
+		return
+	}
+	var strToModify string
+	var insertStr string
+	var order bool
+	var help bool
+	for _, arg := range args {
+		if arg == "-h" || arg == "--help" {
+			help = true
+		} else if arg == "-o" || arg == "--order" {
+			order = true
+		} else if len(arg) >= 3 && arg[:3] == "-i=" {
+			insertStr = arg[3:]
+		} else if len(arg) >= 9 && arg[:9] == "--insert=" {
+			insertStr = arg[9:]
+		} else {
+			strToModify = arg
+		}
+	}
+	if help {
+		for _, r := range "--insert\n  -i\n        This flag inserts the string into the string passed as argument.\n--order\n  -o\n        This flag will order the string passed as argument alphabetically.\n" {
+			z01.PrintRune(r)
+		}
+		return
+	}
+	resultStr := strToModify + insertStr
+	result := []rune(resultStr)
+	if order {
+		for i := 0; i < len(result)-1; i++ {
+			for j := 0; j < len(result)-i-1; j++ {
+				if result[j] > result[j+1] {
+					result[j], result[j+1] = result[j+1], result[j]
+				}
+			}
+		}
+	}
+	for _, r := range result {
+		z01.PrintRune(r)
 	}
 	z01.PrintRune('\n')
 }
