@@ -1,9 +1,9 @@
 package main
 
 import (
-	"os"
-
 	"fmt"
+
+	"os"
 )
 
 func msg(n int) {
@@ -70,7 +70,6 @@ func main() {
 				str2 = args[i+1]
 			}
 			insert = true
-
 		} else if len(args[i]) >= 2 && args[i][:2] == "-i" {
 			if len(args[i]) == 2 || args[i][2] != '=' {
 				msg(3)
