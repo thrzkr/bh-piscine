@@ -21,7 +21,6 @@ func atoii(s string) int {
 func main() {
 	args := os.Args[1:]
 	if len(args) == 0 {
-		z01.PrintRune('\n')
 		return
 	}
 	isUpper := false
@@ -29,6 +28,9 @@ func main() {
 	if args[0] == "--upper" {
 		isUpper = true
 		startIndex = 1
+	}
+	if startIndex == len(args) {
+		return
 	}
 	for i := startIndex; i < len(args); i++ {
 		val := atoii(args[i])
