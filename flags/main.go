@@ -9,7 +9,7 @@ import (
 func main() {
 	args := os.Args[1:]
 	if len(args) == 0 {
-		for _, r := range "--insert\n  -i\n        This flag inserts the string into the string passed as argument.\n--order\n  -o\n        This flag will order the string passed as argument alphabetically.\n" {
+		for _, r := range "--insert\n  -i\n\t This flag inserts the string into the string passed as argument.\n--order\n  -o\n\t This flag will behave like a boolean, if it is called it will order the argument.\n" {
 			z01.PrintRune(r)
 		}
 		return
@@ -32,7 +32,7 @@ func main() {
 		}
 	}
 	if help {
-		for _, r := range "--insert\n  -i\n        This flag inserts the string into the string passed as argument.\n--order\n  -o\n        This flag will order the string passed as argument alphabetically.\n" {
+		for _, r := range "--insert\n  -i\n\t This flag inserts the string into the string passed as argument.\n--order\n  -o\n\t This flag will behave like a boolean, if it is called it will order the argument.\n" {
 			z01.PrintRune(r)
 		}
 		return
