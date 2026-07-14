@@ -6,6 +6,7 @@ func prim(a rune) bool {
 	}
 	return false
 }
+
 func Capitalize(s string) string {
 	ar := []rune(s)
 	letra := true
