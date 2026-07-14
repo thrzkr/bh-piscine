@@ -17,6 +17,7 @@ func atoii(s string) int {
 	}
 	return n
 }
+
 func main() {
 	args := os.Args[1:]
 	if len(args) == 0 {
