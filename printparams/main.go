@@ -7,9 +7,11 @@ import (
 )
 
 func main() {
-	programPath := os.Args[0]
-	for _, char := range programPath {
-		z01.PrintRune(char)
+	args := os.Args[1:]
+	for _, arg := range args {
+		for _, char := range arg {
+			z01.PrintRune(char)
+		}
+		z01.PrintRune('\n')
 	}
-	z01.PrintRune('\n')
 }
