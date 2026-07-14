@@ -1,48 +1,38 @@
 package piscine
 
-func validateBase(base string) bool {
-	if len(base) < 2 {
-		return false
-	}
-	m := make(map[rune]int)
-	for _, ch := range base {
-		if ch == '+' || ch == '-' {
-			return false
-		}
-		if _, ok := m[ch]; ok {
-			m[ch] = m[ch] + 1
-			if m[ch] > 1 {
-				return false
-			}
-		} else {
-			m[ch] = 1
-		}
-	}
-	return true
-}
+import "github.com/01-edu/z01"
 
-func PrintNbrBase(nbr int, base string) string {
-	str := ""
-	baseNumber := len(base)
-	isNegative := false
-	if !validateBase(base) {
-		return "NV"
+func PrintNbrBase(nbr int, base string) {
+	baseLen := len(base)
+	if baseLen < 2 {
+		return
 	}
-	if nbr < 0 {
-		isNegative = true
-		nbr = -1 * nbr
-	}
-	for {
-		c, r := nbr/baseNumber, nbr%baseNumber
-		str = string(base[r]) + str
-		if c < baseNumber {
-			str = string(base[c]) + str
-			break
+	for i := 0; i < baseLen; i++ {
+		if base[i] == '+' || base[i] == '-' {
+			return
 		}
-		nbr = c
+		for j := i + 1; j < baseLen; j++ {
+			if base[i] == base[j] {
+				return
+			}
+		}
 	}
-	if isNegative {
-		str = "-" + str
+	n := int64(nbr)
+	if n < 0 {
+		z01.PrintRune('-')
+		n = -n
 	}
-	return str
+	if n == 0 {
+		z01.PrintRune(rune(base[0]))
+		return
+	}
+	var resolve func(int64)
+	resolve = func(num int64) {
+		if num == 0 {
+			return
+		}
+		resolve(num / int64(baseLen))
+		z01.PrintRune(rune(base[num%int64(baseLen)]))
+	}
+	resolve(n)
 }
