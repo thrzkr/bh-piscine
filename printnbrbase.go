@@ -23,20 +23,26 @@ func PrintNbrBase(nbr int, base string) {
 			}
 		}
 	}
-	n := int64(nbr)
-	if n < 0 {
-		z01.PrintRune('-')
-		n = -n
-	}
-	if n == 0 {
+	if nbr == 0 {
 		z01.PrintRune(rune(base[0]))
 		return
 	}
+	var n uint64
+	if nbr < 0 {
+		z01.PrintRune('-')
+		if nbr == -9223372036854775808 {
+			n = 9223372036854775808
+		} else {
+			n = uint64(-nbr)
+		}
+	} else {
+		n = uint64(nbr)
+	}
 	var result []rune
 	for n > 0 {
-		remainder := n % int64(baseLen)
+		remainder := n % uint64(baseLen)
 		result = append(result, rune(base[remainder]))
-		n /= int64(baseLen)
+		n /= uint64(baseLen)
 	}
 	for i := len(result) - 1; i >= 0; i-- {
 		z01.PrintRune(result[i])
