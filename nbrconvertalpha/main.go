@@ -31,5 +31,4 @@ func main() {
 			z01.PrintRune(rune(atoii(args[i]) + 96))
 		}
 	}
-	z01.PrintRune('\n')
 }
