@@ -5,7 +5,7 @@ func AppendRange(min, max int) []int {
 		return nil
 	}
 	var result []int
-	for i := min; min < max; i++ {
+	for i := min; i < max; i++ {
 		result = append(result, i)
 	}
 	return result
