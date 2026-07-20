@@ -22,6 +22,7 @@ func ConvertBase(nbr, baseFrom, baseTo string) string {
 	}
 	return string(result)
 }
+
 func findIndex(s string, r rune) int {
 	for i, c := range s {
 		if c == r {
