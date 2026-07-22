@@ -18,5 +18,4 @@ func DescendComb() {
 			z01.PrintRune(rune('0' + j%10))
 		}
 	}
-	z01.PrintRune('\n')
 }
