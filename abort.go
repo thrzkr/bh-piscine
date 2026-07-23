@@ -1,5 +1,9 @@
 package piscine
 
+import "sort"
+
 func Abort(a, b, c, d, e int) int {
-	return (a + b + c + d + e) / 5
+	arg := []int{a, b, c, d, e}
+	sort.Sort(sort.IntSlice(arg))
+	return arg[2]
 }
