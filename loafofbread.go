@@ -5,6 +5,16 @@ func LoafOfBread(str string) string {
 		return "\n"
 	}
 	runes := []rune(str)
+	allSpaces := true
+	for _, r := range runes {
+		if r != ' ' {
+			allSpaces = false
+			break
+		}
+	}
+	if allSpaces {
+		return "\n"
+	}
 	nonSpaceCount := 0
 	for _, r := range runes {
 		if r != ' ' {
