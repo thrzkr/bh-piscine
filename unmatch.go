@@ -1,13 +1,15 @@
 package piscine
 
 func Unmatch(a []int) int {
-	counts := make(map[int]int)
-	for _, num := range a {
-		counts[num]++
-	}
-	for _, num := range a {
-		if counts[num] == 1 {
-			return num
+	for i := 0; i < len(a); i++ {
+		count := 1
+		for j := 0; j < len(a); j++ {
+			if i != j && a[i] == a[j] {
+				count++
+			}
+		}
+		if count%2 != 0 {
+			return a[i]
 		}
 	}
 	return -1
