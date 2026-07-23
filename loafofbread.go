@@ -1,6 +1,9 @@
 package piscine
 
 func LoafOfBread(str string) string {
+	if str == "" {
+		return "\n"
+	}
 	runes := []rune(str)
 	nonSpaceCount := 0
 	for _, r := range runes {
