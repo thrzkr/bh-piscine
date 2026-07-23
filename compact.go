@@ -1,11 +1,12 @@
 package piscine
 
-func Compact(ptr *[]string, length int) int {
-	count := 0
-	for i := 0; i < length; i++ {
-		if (*ptr)[i] != " " {
-			count++
+func Compact(ptr *[]string) int {
+	var compactSlice []string
+	for _, val := range *ptr {
+		if val != "" {
+			compactSlice = append(compactSlice, val)
 		}
 	}
-	return count
+	*ptr = compactSlice
+	return len(compactSlice)
 }
