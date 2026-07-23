@@ -1,9 +1,13 @@
 package piscine
 
-import "sort"
-
 func Abort(a, b, c, d, e int) int {
-	arg := []int{a, b, c, d, e}
-	sort.Sort(sort.IntSlice(arg))
-	return arg[2]
+	nums := []int{a, b, c, d, e}
+	for i := 0; i < len(nums); i++ {
+		for j := i + 1; j < len(nums); j++ {
+			if nums[i] > nums[j] {
+				nums[i], nums[j] = nums[j], nums[i]
+			}
+		}
+	}
+	return nums[2]
 }
