@@ -1,3 +1,5 @@
+package piscine
+
 type food struct {
 	preptime int
 }
