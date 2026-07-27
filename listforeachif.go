@@ -1,33 +1,44 @@
 package piscine
 
 func IsPositive_node(node *NodeL) bool {
-	switch node.Data.(type) {
-	case int, float32, float64, byte:
-		return node.Data.(int) > 0
-	case string, rune:
+	switch v := node.Data.(type) {
+	case int:
+		return v > 0
+	case float32:
+		return v > 0
+	case float64:
+		return v > 0
+	case byte:
+		return v > 0
+	default:
 		return false
 	}
-	return false
 }
 
 func IsNegative_node(node *NodeL) bool {
-	switch node.Data.(type) {
-	case int, float32, float64, byte:
-		return node.Data.(int) > 0
-	case string, rune:
+	switch v := node.Data.(type) {
+	case int:
+		return v < 0
+	case float32:
+		return v < 0
+	case float64:
+		return v < 0
+	case byte:
+		return false
+	default:
 		return false
 	}
-	return false
 }
 
-func IsNotNumeric_node(node *NodeL) bool {
+func IsAlNode(node *NodeL) bool {
 	switch node.Data.(type) {
 	case int, float32, float64, byte:
 		return false
 	case string, rune:
 		return true
+	default:
+		return true
 	}
-	return true
 }
 
 func ListForEachIf(l *List, f func(*NodeL), cond func(*NodeL) bool) {
