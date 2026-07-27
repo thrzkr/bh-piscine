@@ -31,11 +31,11 @@ func IsNotNumeric_node(node *NodeL) bool {
 }
 
 func ListForEachIf(l *List, f func(*NodeL), cond func(*NodeL) bool) {
-	novohead := l.Head
-	for novohead != nil {
-		if cond(novohead) == true {
-			f(novohead)
+	current := l.Head
+	for current != nil {
+		if cond(current) {
+			f(current)
 		}
-		novohead = novohead.Next
+		current = current.Next
 	}
 }
