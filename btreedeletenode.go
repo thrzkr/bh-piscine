@@ -1,20 +1,33 @@
 package piscine
 
+type TreeNode struct {
+	Left, Right, Parent *TreeNode
+	Data                string
+}
+
 func BTreeDeleteNode(root, node *TreeNode) *TreeNode {
 	if node == nil {
 		return root
 	}
-	if node.Left == nil {
-		return BTreeTransplant(root, node, node.Right)
+	if node.Data < root.Data {
+		root.Left = BTreeDeleteNode(root.Left, node)
+	} else if node.Data > root.Data {
+		root.Right = BTreeDeleteNode(root.Right, node)
+	} else {
+		if root.Left == nil {
+			temp := root.Right
+			root = nil
+			return temp
+		} else if root.Right == nil {
+			temp := root.Left
+			root = nil
+			return temp
+		}else {
+			temp := BTreeMin(root.Right)
+
+			root.Data = temp.Data
+			root.Right = BTreeDeleteNode(root.Right, temp)
+		}
 	}
-	if node.Right == nil {
-		return BTreeTransplant(root, node, node.Left)
-	}
-	successor := BTreeMin(node.Right)
-	if successor.Parent != node {
-		root = BTreeTransplant(root, successor, successor.Right)
-		successor.Right = node.Right
-		successor.Right.Parent = successor
-	}
-	return BTreeTransplant(root, node, successor)
+	return root
 }
