@@ -1,31 +1,21 @@
 package piscine
 
-import "reflect"
-
-func printOrderTraversal(root *TreeNode, niveau int, fn interface{}) {
+func printOrderTraversal(root *TreeNode, niveau int, fn func(string)) {
 	if root == nil {
 		return
 	}
 	if niveau == 1 {
-		Invoke(fn, root.Data)
+		fn(root.Data)
 	} else if niveau > 1 {
 		printOrderTraversal(root.Left, niveau-1, fn)
 		printOrderTraversal(root.Right, niveau-1, fn)
 	}
 }
 
-func BTreeApplyByLevel(root *TreeNode, fn interface{}) {
+// BTreeApplyByLevel traverses the tree level by level
+func BTreeApplyByLevel(root *TreeNode, fn func(string)) {
 	h := BTreeLevelCount(root)
 	for i := 1; i <= h; i++ {
 		printOrderTraversal(root, i, fn)
 	}
-}
-
-func Invoke(fn interface{}, args ...string) {
-	v := reflect.ValueOf(fn)
-	rargs := make([]reflect.Value, len(args))
-	for i, a := range args {
-		rargs[i] = reflect.ValueOf(a)
-	}
-	v.Call(rargs)
 }
