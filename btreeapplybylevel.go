@@ -11,7 +11,6 @@ func printOrderTraversal(root *TreeNode, niveau int, fn interface{}) {
 		return
 	}
 	if niveau == 1 {
-		// Type assert to the exact signature the test runner uses
 		if callback, ok := fn.(func(...interface{}) (int, error)); ok {
 			callback(root.Data)
 		} else if callback, ok := fn.(func(string)); ok {
