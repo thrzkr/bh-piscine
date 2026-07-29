@@ -1,11 +1,5 @@
 package piscine
 
-type TreeNode struct {
-	Left  *TreeNode
-	Right *TreeNode
-	Data  string
-}
-
 func printOrderTraversal(root *TreeNode, niveau int, fn interface{}) {
 	if root == nil {
 		return
@@ -27,16 +21,4 @@ func BTreeApplyByLevel(root *TreeNode, fn interface{}) {
 	for i := 1; i <= h; i++ {
 		printOrderTraversal(root, i, fn)
 	}
-}
-
-func BTreeLevelCount(root *TreeNode) int {
-	if root == nil {
-		return 0
-	}
-	left := BTreeLevelCount(root.Left)
-	right := BTreeLevelCount(root.Right)
-	if left > right {
-		return left + 1
-	}
-	return right + 1
 }
