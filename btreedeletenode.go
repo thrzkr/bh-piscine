@@ -32,7 +32,6 @@ func BTreeDeleteNode(root, node *TreeNode) *TreeNode {
 	return root
 }
 
-package piscine
 func BTreeMin(root *TreeNode) *TreeNode {
 	
 	if root == nil || root.Left == nil {
@@ -40,4 +39,44 @@ func BTreeMin(root *TreeNode) *TreeNode {
 	}
 
 	return BTreeMin(root.Left)
+}
+
+func BTreeApplyInorder(root *TreeNode, f func(...interface{}) (int, error)) {
+	if root == nil {
+		return
+	}
+	BTreeApplyInorder(root.Left, f)
+	f(root.Data)
+	BTreeApplyInorder(root.Right, f)
+}
+func BTreeSearchItem(root *TreeNode, elem string) *TreeNode {
+	if root == nil {
+		return nil
+	}
+
+	if elem > root.Data {
+		return BTreeSearchItem(root.Right, elem)
+	} else if elem < root.Data {
+		return BTreeSearchItem(root.Left, elem)
+	} else if elem == root.Data {
+		return root
+	} else {
+		return root
+	}
+}
+
+func BTreeInsertData(root *TreeNode, data string) *TreeNode {
+	if root == nil {
+		return &TreeNode{Data: data}
+	}
+
+	if data < root.Data {
+		root.Left = BTreeInsertData(root.Left, data)
+		root.Left.Parent = root
+	} else {
+		root.Right = BTreeInsertData(root.Right, data)
+		root.Right.Parent = root
+	}
+
+	return root
 }
